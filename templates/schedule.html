@@ -1,0 +1,207 @@
+{% extends "base_new.html" %}
+{% block content %}
+<style>
+    .schedule-container {
+        padding: 20px;
+    }
+
+    .schedule-header {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .schedule-header h1 {
+        font-size: 24px;
+        color: var(--text);
+        margin: 0;
+    }
+
+    .btn-add {
+        background: var(--primary);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s;
+        border: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .btn-add:hover {
+        background: #1557b0;
+    }
+
+    .schedule-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 20px;
+    }
+
+    .day-card {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .day-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .day-header i {
+        color: var(--primary);
+        font-size: 20px;
+    }
+
+    .day-header h3 {
+        font-size: 18px;
+        color: var(--text);
+        margin: 0;
+    }
+
+    .class-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .class-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 12px;
+        background: #f8f9fa;
+        border-radius: 8px;
+        transition: all 0.3s;
+    }
+
+    .class-item:hover {
+        transform: translateX(5px);
+        background: #f0f4f8;
+    }
+
+    .time-badge {
+        background: #e8f0fe;
+        color: var(--primary);
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 500;
+        min-width: 110px;
+        text-align: center;
+    }
+
+    .class-info {
+        flex: 1;
+    }
+
+    .class-info h4 {
+        font-size: 16px;
+        color: var(--text);
+        margin: 0 0 4px 0;
+    }
+
+    .class-info p {
+        font-size: 14px;
+        color: #64748B;
+        margin: 0;
+    }
+
+    .edit-schedule {
+        color: #64748B;
+        cursor: pointer;
+        padding: 8px;
+        border-radius: 4px;
+        transition: background-color 0.2s ease;
+    }
+
+    .edit-schedule:hover {
+        background: #EEF3FF;
+        color: #1e73f0;
+    }
+
+    @media (max-width: 768px) {
+        .schedule-header {
+            flex-direction: column;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .schedule-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="schedule-page">
+    <div class="schedule-header">
+        <h2>Class Schedule - {{ class_name }}</h2>
+        {% if role == "teacher" %}
+        <a href="#" class="add-schedule-btn" onclick="showAddScheduleModal()">
+            <i class="fas fa-plus"></i> Add Schedule
+        </a>
+        {% endif %}
+    </div>
+
+    <div class="schedule-grid">
+        {% for day in ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'] %}
+        <div class="day-card">
+            <div class="day-header">
+                <h3>{{ day }}</h3>
+                {% if day == current_day %}
+                <span class="today-badge">Today</span>
+                {% endif %}
+            </div>
+            <div class="class-list">
+                {% if schedule.get(day, []) %}
+                    {% for class in schedule.get(day, [])|sort(attribute='time') %}
+                    <div class="class-item {% if role == 'student' %}student-view{% endif %} {% if is_current_class(class.time) %}current-class{% endif %}">
+                        <div class="time-badge">{{ class.time }}</div>
+                        <div class="class-info">
+                            <h4>{{ class.subject }}</h4>
+                            <p>{{ class.teacher }}</p>
+                        </div>
+                        {% if role == "teacher" %}
+                        <div class="edit-schedule" onclick="editSchedule('{{ day }}', '{{ class.time }}')">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="no-classes">No classes scheduled</div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Add Schedule Modal will be implemented later -->
+<script>
+    function showAddScheduleModal() {
+        // Implementation will be added later
+        alert('Add Schedule feature coming soon!');
+    }
+
+    function editSchedule(day, time) {
+        // Implementation will be added later
+        alert('Edit Schedule feature coming soon!');
+    }
+</script>
+{% endblock %}

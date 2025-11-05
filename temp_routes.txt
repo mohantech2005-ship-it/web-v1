@@ -1,0 +1,98 @@
+@app.route("/add_student", methods=["POST"])
+def add_student():
+    if "user" not in session or session["role"] != "teacher":
+        return redirect(url_for("start"))
+    
+    users = load_data(USER_FILE)
+    action = request.form.get("action")
+    username = request.form.get("username")
+    roll_no = request.form.get("roll_no")
+    class_name = request.form.get("class")
+    phone = request.form.get("phone")
+    password = request.form.get("password")
+
+    if action == "add":
+        if username in users:
+            flash("Student with this username already exists!")
+            return redirect(url_for("students"))
+        
+        # Add new student
+        users[username] = {
+            "role": "student",
+            "password": generate_password_hash(password),
+            "roll_no": roll_no,
+            "class": class_name,
+            "phone": phone
+        }
+        
+        # Add student to class
+        classes = load_data(CLASS_FILE)
+        if class_name in classes:
+            if "students" not in classes[class_name]:
+                classes[class_name]["students"] = []
+            if username not in classes[class_name]["students"]:
+                classes[class_name]["students"].append(username)
+            save_data(CLASS_FILE, classes)
+            
+    elif action == "edit":
+        student_id = request.form.get("student_id")
+        if student_id not in users or users[student_id]["role"] != "student":
+            flash("Student not found!")
+            return redirect(url_for("students"))
+            
+        # Update student details
+        old_class = users[student_id]["class"]
+        users[student_id].update({
+            "roll_no": roll_no,
+            "class": class_name,
+            "phone": phone
+        })
+        
+        # Update password if provided
+        if password:
+            users[student_id]["password"] = generate_password_hash(password)
+            
+        # Update class assignments if class changed
+        if old_class != class_name:
+            classes = load_data(CLASS_FILE)
+            # Remove from old class
+            if old_class in classes and "students" in classes[old_class]:
+                if student_id in classes[old_class]["students"]:
+                    classes[old_class]["students"].remove(student_id)
+            # Add to new class
+            if class_name in classes:
+                if "students" not in classes[class_name]:
+                    classes[class_name]["students"] = []
+                if student_id not in classes[class_name]["students"]:
+                    classes[class_name]["students"].append(student_id)
+            save_data(CLASS_FILE, classes)
+    
+    save_data(USER_FILE, users)
+    flash("Student details saved successfully!")
+    return redirect(url_for("students"))
+
+@app.route("/students")
+def students():
+    if "user" not in session:
+        return redirect(url_for("start"))
+    
+    users = load_data(USER_FILE)
+    if session["role"] == "teacher":
+        # Get all students
+        students_list = [
+            {"username": username, **info} 
+            for username, info in users.items() 
+            if info["role"] == "student"
+        ]
+    else:
+        # Students can only see their own info
+        if session["user"] in users:
+            students_list = [{"username": session["user"], **users[session["user"]]}]
+        else:
+            students_list = []
+    
+    return render_template(
+        "students.html", 
+        students=students_list,
+        role=session["role"]
+    )

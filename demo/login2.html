@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated Attendance Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Inter", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #f4f7fc;
+      overflow: hidden;
+    }
+
+    .container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      transition: all 1s ease;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 100%;
+      background-color: #1e73f0;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 1s ease;
+    }
+
+    .sidebar h1 {
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+
+    .sidebar p {
+      font-size: 16px;
+      opacity: 0.9;
+      margin-bottom: 30px;
+    }
+
+    .sidebar button {
+      padding: 12px 40px;
+      font-size: 16px;
+      background: #fff;
+      color: #1e73f0;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .sidebar button:hover {
+      background: #f0f0f0;
+    }
+
+    /* Login Panel */
+    .login-panel {
+      position: absolute;
+      right: -100%;
+      width: 75%;
+      height: 100%;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 25px 0 0 25px;
+      box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+      transition: right 1s ease;
+    }
+
+    .login-panel.active {
+      right: 0;
+    }
+
+    .login-box {
+      width: 80%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .login-box h2 {
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    .input-group {
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      font-weight: 600;
+      color: #555;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      transition: 0.3s;
+      font-size: 15px;
+    }
+
+    .input-group input:focus {
+      border-color: #1e73f0;
+      box-shadow: 0 0 5px rgba(30, 115, 240, 0.3);
+      outline: none;
+    }
+
+    .login-btn {
+      background-color: #1e73f0;
+      color: white;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .login-btn:hover {
+      background-color: #145cd6;
+    }
+
+    .footer-text {
+      margin-top: 15px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .footer-text a {
+      color: #1e73f0;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Animation for sidebar move */
+    .container.move .sidebar {
+      width: 25%;
+    }
+
+    .container.move .login-panel {
+      right: 0;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        display: none;
+      }
+      .login-panel {
+        width: 100%;
+        right: 0 !important;
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="container">
+    <div class="sidebar" id="sidebar">
+      <h1>Attendance System</h1>
+      <p>Manage your classes efficiently</p>
+      <button id="loginBtn">Login</button>
+    </div>
+
+    <div class="login-panel" id="loginPanel">
+      <div class="login-box">
+        <h2>Login</h2>
+        <form>
+          <div class="input-group">
+            <label>Username / Email</label>
+            <input type="text" placeholder="Enter your username" required>
+          </div>
+          <div class="input-group">
+            <label>Password</label>
+            <input type="password" placeholder="Enter your password" required>
+          </div>
+          <button type="submit" class="login-btn">Login</button>
+          <p class="footer-text">Don’t have an account? <a href="#">Register</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const loginBtn = document.getElementById('loginBtn');
+    const container = document.getElementById('container');
+
+    loginBtn.addEventListener('click', () => {
+      container.classList.add('move');
+    });
+  </script>
+
+</body>
+</html>

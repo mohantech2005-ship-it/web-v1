@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block extra_css %}
+<style>
+  /* Login page overrides */
+  .auth-page {
+    display: flex;
+    gap: 32px;
+    align-items: stretch;
+    min-height: calc(100vh - 40px);
+    padding: 20px;
+  }
+
+  .auth-sidebar {
+    width: 280px;
+    background: linear-gradient(180deg, var(--primary), #1765c8);
+    color: white;
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 6px 18px rgba(20,50,100,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .auth-logo { font-size: 22px; font-weight: 700; display:flex; align-items:center; gap:12px }
+  .auth-logo i { font-size: 28px }
+
+  .auth-sidebar p { color: rgba(255,255,255,0.9); line-height:1.4 }
+
+  .auth-links { margin-top: auto }
+  .auth-links a { display:block; color:rgba(255,255,255,0.95); text-decoration:none; padding:8px 0 }
+
+  .auth-card {
+    flex: 1;
+    background: white;
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 6px 18px rgba(20,50,100,0.06);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    max-width:720px;
+  }
+
+  .auth-card h2 { margin-bottom: 8px }
+  .auth-card p.lead { color: var(--text-light); margin-bottom: 18px }
+
+  .login-form { display:flex; flex-direction:column; gap:12px; max-width:420px }
+  .login-form label { font-size:13px; color:var(--text-light) }
+  .login-form input { padding:10px 12px; border-radius:8px; border:1px solid var(--input-border); background:var(--input-bg) }
+  .form-actions { display:flex; gap:12px; align-items:center; margin-top:10px }
+  .btn.primary { background:var(--primary); color:white; padding:10px 16px; border-radius:8px; border:none }
+  .btn.secondary { background:transparent; color:var(--primary); padding:8px 12px; border-radius:8px; border:1px solid var(--primary) }
+
+  @media (max-width: 900px) {
+    .auth-page { flex-direction:column; padding:16px }
+    .auth-sidebar { width:100%; order:2 }
+    .auth-card { order:1 }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+  <aside class="auth-sidebar">
+    <div class="auth-logo"><i class="fas fa-graduation-cap"></i> TSR</div>
+    <h3>Welcome back, student</h3>
+    <p>Quickly sign in to view your attendance, curriculum and reports. If you don't have an account, contact your teacher.</p>
+
+    <div class="auth-links">
+      <a href="{{ url_for('start') }}">Home</a>
+      <a href="{{ url_for('teacher_login') }}">Teacher Login</a>
+    </div>
+  </aside>
+
+  <section class="auth-card">
+    <h2>Student Login</h2>
+    <p class="lead">Enter your username and password to continue</p>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <div class="flash-message">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" class="login-form">
+      <div>
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" required />
+      </div>
+      <div>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required />
+      </div>
+      <div class="form-actions">
+        <button class="btn primary" type="submit">Login</button>
+        <a class="btn secondary" href="{{ url_for('start') }}">Back</a>
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}

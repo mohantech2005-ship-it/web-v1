@@ -1,0 +1,137 @@
+{
+  "Class 1": {
+    "2025-03-15": {
+      "present": [
+        "alice",
+        "jeeva"
+      ]
+    },
+    "2025-10-14": {
+      "present": [
+        "alice",
+        "jeeva"
+      ]
+    },
+    "2025-10-15": {
+      "present": [
+        "alice",
+        "alagar",
+        "tharun",
+        "syed",
+        "sampath"
+      ]
+    },
+    "2025-10-12": {
+      "present": [
+        "alagar",
+        "mm",
+        "syed"
+      ]
+    },
+    "2025-10-10": {
+      "present": []
+    },
+    "2025-10-16": {
+      "present": [
+        "alice",
+        "alagar",
+        "tharun",
+        "syed",
+        "sampath"
+      ]
+    },
+    "2025-10-27": {
+      "present": [
+        "siva"
+      ]
+    },
+    "2025-10-31": {
+      "present": [
+        "karthi"
+      ]
+    },
+    "2025-11-01": {
+      "present": [
+        "alice",
+        "alagar",
+        "tharun",
+        "syed",
+        "sampath",
+        "siva",
+        "mm",
+        "riyaz",
+        "karthi"
+      ]
+    },
+    "2025-11-03": {
+      "present": [
+        "tharun",
+        "syed"
+      ]
+    },
+    "2025-11-04": {
+      "present": [
+        "alice",
+        "tharun",
+        "karthi"
+      ]
+    }
+  },
+  "Class 2": {
+    "2025-10-23": {
+      "present": [
+        "bob",
+        "charlie",
+        "dave",
+        "eve",
+        "frank"
+      ]
+    },
+    "2025-10-08": {
+      "present": [
+        "bob",
+        "charlie",
+        "dave",
+        "eve",
+        "frank"
+      ]
+    },
+    "2025-10-07": {
+      "present": [
+        "bob",
+        "charlie",
+        "eve",
+        "frank"
+      ]
+    }
+  },
+  "Class 3": {
+    "2025-10-27": {
+      "present": [
+        "stu1",
+        "stu2"
+      ]
+    }
+  },
+  "it": {
+    "2025-10-31": {
+      "present": [
+        "surya",
+        "Mega"
+      ]
+    }
+  },
+  "B.TECH IT/2ND YEAR": {
+    "2025-11-01": {
+      "present": [
+        "Tharun Raj"
+      ]
+    },
+    "2025-11-05": {
+      "present": [
+        "Abishek",
+        "Tharun Raj"
+      ]
+    }
+  }
+}

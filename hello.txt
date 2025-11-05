@@ -1,0 +1,31 @@
+@app.route("/dashboard")
+def dashboard():
+    if "user" not in session:
+        return redirect(url_for("start"))
+
+    user = session["user"]
+    role = session["role"]
+    users = load_data(USER_FILE)
+    classes = load_data(CLASS_FILE)
+    attendance = load_data(ATTEND_FILE)
+
+    data = {}
+    if role == "teacher":
+        # show teacher’s classes
+        data = {c: info for c, info in classes.items() if info["teacher"] == user}
+        for cname, info in data.items():
+            for s in info["students"]:
+                info.setdefault("attendance_percent", {})
+                total_days = len(attendance.get(cname, {}))
+                present_days = sum(1 for d in attendance.get(cname, {}).values() if s in d.get("present", []))
+                info["attendance_percent"][s] = round((present_days / total_days) * 100, 2) if total_days else 0
+    else:
+        # student view
+        class_name = users[user]["class_name"]
+        cls = classes.get(class_name, {})
+        total_days = len(attendance.get(class_name, {}))
+        present_days = sum(1 for d in attendance.get(class_name, {}).values() if user in d.get("present", []))
+        percent = round((present_days / total_days) * 100, 2) if total_days else 0
+        data = {"class": class_name, "percent": percent, "rep": cls.get("representative")}
+
+    return render_template("dashboard.html", role=role, user=user, data=data)

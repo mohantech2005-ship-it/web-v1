@@ -1,0 +1,33 @@
+{
+  "Class A": {
+    "Monday": [
+      {
+        "time": "09:00 AM",
+        "subject": "Mathematics",
+        "teacher": "teacher1"
+      },
+      {
+        "time": "10:30 AM",
+        "subject": "Science",
+        "teacher": "teacher1"
+      },
+      {
+        "time": "01:00 PM",
+        "subject": "English",
+        "teacher": "teacher1"
+      }
+    ],
+    "Tuesday": [
+      {
+        "time": "09:00 AM",
+        "subject": "History",
+        "teacher": "teacher1"
+      },
+      {
+        "time": "10:30 AM",
+        "subject": "Geography",
+        "teacher": "teacher1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,392 @@
+{% extends "base_new.html" %}
+
+{% block content %}
+<style>
+    .dashboard-container {
+        padding: 30px;
+        width: 100%;
+    }
+
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        padding: 20px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .profile-section {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .profile-icon {
+        width: 45px;
+        height: 45px;
+        background: var(--primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 20px;
+    }
+
+    .welcome-section h1 {
+        font-size: 24px;
+        color: var(--text);
+        margin: 0;
+    }
+
+    .welcome-section span {
+        color: var(--text-light);
+        font-size: 16px;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        margin: 20px 0;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .stat-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 15px;
+    }
+
+    .stat-icon {
+        width: 36px;
+        height: 36px;
+        background: #e8f0fe;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .stat-icon i {
+        color: #1a73e8;
+        font-size: 18px;
+    }
+
+    .stat-content {
+        flex: 1;
+    }
+
+    .stat-title {
+        color: #666;
+        font-size: 13px;
+        margin: 0 0 4px 0;
+    }
+
+    .stat-value {
+        font-size: 24px;
+        font-weight: 600;
+        color: #1a73e8;
+        margin: 10px 0;
+    }
+
+    .stat-subtext {
+        color: #666;
+        font-size: 14px;
+    }
+
+    .stat-link {
+        display: inline-block;
+        color: #1a73e8;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        margin-top: 15px;
+    }
+
+    .stat-link:hover {
+        text-decoration: underline;
+    }
+
+    .students-table {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        overflow-x: auto;
+    }
+
+    .students-table table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .students-table th {
+        text-align: left;
+        padding: 12px;
+        border-bottom: 2px solid var(--border);
+        color: var(--text-light);
+        font-weight: 500;
+    }
+
+    .students-table td {
+        padding: 12px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .status-badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .status-present {
+        background: #E6F4EA;
+        color: #137333;
+    }
+
+    .status-absent {
+        background: #FCE8E6;
+        color: #C5221F;
+    }
+
+    .quick-actions {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .action-button {
+        padding: 10px 20px;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        font-size: 14px;
+        transition: background-color 0.3s ease;
+    }
+
+    .action-button:hover {
+        background: #1557b0;
+    }
+</style>
+
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h2 style="font-size: 24px;">Dashboard</h2>
+        <div class="profile-section">
+            <div class="text-right">
+                <h3 style="margin: 0; font-size: 16px;">{{ username }}</h3>
+                <span style="color: #666; font-size: 14px;">{{ role|title }}</span>
+            </div>
+            <div class="profile-icon">
+                <i class="fas fa-user"></i>
+            </div>
+        </div>
+    </div>
+
+    {% if role == 'student' %}
+        {% if data %}
+            {% for cname, info in data.items() %}
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div>
+                                <h3 class="stat-title">Your Class</h3>
+                                <div class="stat-value">{{ cname }}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div>
+                                <h3 class="stat-title">Overall Attendance</h3>
+                                <div class="stat-value">{{ "{:.1f}".format(info.attendance_percent) }}%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div>
+                                <h3 class="stat-title">Today's Status</h3>
+                                <div class="stat-value">
+                                    {% if info.today_attendance == "100.0" %}
+                                        <span class="status-badge status-present">Present</span>
+                                    {% else %}
+                                        <span class="status-badge status-absent">Absent</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div>
+                                <h3 class="stat-title">Next Class</h3>
+                                <div class="stat-value" style="font-size: 24px;">
+                                    {% if info.next_class.subject != "No Class" %}
+                                        {{ info.next_class.subject }}
+                                        {% if info.next_class.time %}
+                                            <div style="font-size: 14px; color: var(--text-light);">
+                                                {{ info.next_class.time }}
+                                            </div>
+                                        {% endif %}
+                                    {% else %}
+                                        No classes now
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        <a href="{{ url_for('schedule', class_name=cname) }}" class="stat-link">View Full Schedule →</a>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="stats-grid">
+                <div class="stat-card" style="grid-column: span 2;">
+                    <div class="stat-header">
+                        <div class="stat-icon">
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+                        <div>
+                            <h3 class="stat-title">No Class Assigned</h3>
+                            <div class="stat-value" style="font-size: 18px; color: var(--text);">
+                                Your account is not assigned to any class yet. Please contact your teacher.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    {% else %}
+        {% for cname, info in data.items() %}
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div>
+                            <h3 class="stat-title">Total Students</h3>
+                            <div class="stat-value">{{ info.get('total_students', 0) }}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <div>
+                            <h3 class="stat-title">Today's Attendance</h3>
+                            <div class="stat-value">{{ info.get('today_attendance', '0.0') }}%</div>
+                            <div class="stat-subtext">({{ info.get('present_count', 0) }}/{{ info.get('total_students', 0) }} students)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div>
+                            <h3 class="stat-title">Current Schedule</h3>
+                            <div class="stat-value" style="font-size: 24px;">
+                                {% if info.get('next_class', {}).get('subject') != 'No Class' %}
+                                    {{ info.get('next_class', {}).get('subject') }}
+                                    <div style="font-size: 14px; color: var(--text-light);">
+                                        {{ info.get('next_class', {}).get('time') }}
+                                    </div>
+                                {% else %}
+                                    No classes now
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <a href="{{ url_for('schedule', class_name=cname) }}" class="stat-link">View Full Schedule →</a>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div>
+                            <h3 class="stat-title">Weekly Average</h3>
+                            <div class="stat-value">{{ info.get('weekly_avg', '0.0') }}%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {% if info.get('students') %}
+                <div class="students-table">
+                    <h2 style="margin-bottom: 20px;">Class Students</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Roll No</th>
+                                <th>Student Name</th>
+                                <th>Status</th>
+                                <th>Attendance %</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for s in info.get('students', []) %}
+                                <tr>
+                                    <td>{{ users.get(s, {}).get('rollno', 'N/A') }}</td>
+                                    <td>{{ s }}</td>
+                                    <td>
+                                        {% if info.get('status', {}).get(s, '').lower() == 'present' %}
+                                            <span class="status-badge status-present">Present</span>
+                                        {% else %}
+                                            <span class="status-badge status-absent">Absent</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ "{:.1f}".format(info.get('attendance_percent', {}).get(s, 0)) }}%</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+</div>
+{% endblock %}

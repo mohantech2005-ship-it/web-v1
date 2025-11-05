@@ -1,0 +1,65 @@
+{
+  "2025-10-15": "syed is mama payan \r\n",
+  "2025-10-14": "alagar is joined in this school and he becomes a play boy\r\n",
+  "Class 2": {
+    "2025-10-14": "hello"
+  },
+  "Class 1": {
+    "2025-10-27": "hello students",
+    "activities": {},
+    "assignments": [
+      {
+        "title": "HW1",
+        "note": "Do exercises",
+        "due": "2025-11-01"
+      },
+      {
+        "title": "HW2",
+        "note": "do exercise 2",
+        "due": "2025-10-27"
+      }
+    ],
+    "projects": [
+      {
+        "title": "pro 1",
+        "note": "project 1",
+        "submissions": [],
+        "due": "2025-12-04"
+      },
+      {
+        "title": "3",
+        "due": "2025-11-04",
+        "note": "3 -PR"
+      }
+    ],
+    "reports": []
+  },
+  "it": {
+    "activities": {},
+    "assignments": [],
+    "projects": [],
+    "reports": [],
+    "curriculum": []
+  },
+  "B.TECH IT/2ND YEAR": {
+    "activities": {
+      "2025-11-06": "do a essay"
+    },
+    "assignments": [
+      {
+        "title": "a i",
+        "due": "2025-11-06",
+        "note": "ass 1"
+      }
+    ],
+    "projects": [
+      {
+        "title": "(no title)",
+        "note": "do a photosynthesis projecct",
+        "submissions": [],
+        "due": "2025-11-07"
+      }
+    ],
+    "reports": []
+  }
+}

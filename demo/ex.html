@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Welcome to School Attendance App</h2>
+<p>Select your login type:</p>
+<a href="{{ url_for('teacher_login') }}" class="btn">Teacher Login</a>
+<a href="{{ url_for('student_login') }}" class="btn">Student Login</a>
+{% endblock %}
+<style>
+.btn{margin-right:10px;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    position:absolute
+}

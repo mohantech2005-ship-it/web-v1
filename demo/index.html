@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attendance Animation</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f8fafc;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      color: #111827;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 20px;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button.absent {
+      background: #dc2626;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    /* Animation Section */
+    .success {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeIn 0.3s ease forwards;
+    }
+
+    .success-container {
+      width: 120px;
+      height: 120px;
+      background: #dcfce7;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: pop 0.5s ease forwards;
+    }
+
+    .checkmark {
+      width: 40px;
+      height: 80px;
+      border-right: 8px solid #22c55e;
+      border-bottom: 8px solid #22c55e;
+      transform: rotate(45deg) scale(0);
+      animation: checkmark 0.5s 0.3s ease forwards;
+    }
+
+    .crossmark {
+      position: relative;
+      width: 60px;
+      height: 60px;
+      transform: rotate(45deg) scale(0);
+      animation: crossmark 0.5s 0.3s ease forwards;
+    }
+
+    .crossmark::before,
+    .crossmark::after {
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 60px;
+      background: #ef4444;
+      top: 0;
+      left: 26px;
+    }
+
+    .crossmark::after {
+      transform: rotate(90deg);
+    }
+
+    .text {
+      margin-top: 20px;
+      font-size: 20px;
+      opacity: 0;
+      animation: fadeIn 0.5s 0.7s ease forwards;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0); }
+      80% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes checkmark {
+      to { transform: rotate(45deg) scale(1); }
+    }
+
+    @keyframes crossmark {
+      to { transform: rotate(45deg) scale(1); }
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Mark Your Attendance</h1>
+
+  <div class="btn-group" id="btnGroup">
+    <button id="presentBtn">Present</button>
+    <button id="absentBtn" class="absent">Absent</button>
+  </div>
+
+  <div class="success" id="successBox">
+    <div class="success-container" id="iconContainer"></div>
+    <div class="text" id="statusText"></div>
+  </div>
+
+  <script>
+    const presentBtn = document.getElementById("presentBtn");
+    const absentBtn = document.getElementById("absentBtn");
+    const btnGroup = document.getElementById("btnGroup");
+    const successBox = document.getElementById("successBox");
+    const iconContainer = document.getElementById("iconContainer");
+    const statusText = document.getElementById("statusText");
+
+    function showAnimation(status) {
+      btnGroup.style.display = "none"; // hide buttons
+      successBox.style.display = "flex"; // show animation
+
+      // clear old icon
+      iconContainer.innerHTML = "";
+
+      if (status === "present") {
+        // green checkmark
+        iconContainer.style.background = "#dcfce7";
+        const check = document.createElement("div");
+        check.classList.add("checkmark");
+        iconContainer.appendChild(check);
+        statusText.textContent = "Marked Present!";
+        statusText.style.color = "#22c55e";
+      } else {
+        // red cross
+        iconContainer.style.background = "#fee2e2";
+        const cross = document.createElement("div");
+        cross.classList.add("crossmark");
+        iconContainer.appendChild(cross);
+        statusText.textContent = "Marked Absent!";
+        statusText.style.color = "#ef4444";
+      }
+    }
+
+    presentBtn.addEventListener("click", () => showAnimation("present"));
+    absentBtn.addEventListener("click", () => showAnimation("absent"));
+  </script>
+
+</body>
+</html>

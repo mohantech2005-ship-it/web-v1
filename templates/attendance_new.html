@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+{% extends "base_new.html" %}
+
+{% block content %}
+<div class="attendance-container">
+    <style>
+        .attendance-container {
+            padding: 2rem;
+        }
+
+        .class-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .class-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .attendance-grid {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .grid-header {
+            display: grid;
+            grid-template-columns: 50px 200px repeat(auto-fit, minmax(60px, 1fr));
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            font-weight: 500;
+        }
+
+        .grid-row {
+            display: grid;
+            grid-template-columns: 50px 200px repeat(auto-fit, minmax(60px, 1fr));
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            align-items: center;
+        }
+
+        .grid-row:hover {
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        .attendance-status {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin: 0 auto;
+            transition: transform 0.2s;
+        }
+
+        .attendance-status:hover {
+            transform: scale(1.1);
+        }
+
+        .present {
+            background: var(--success);
+            color: white;
+        }
+
+        .absent {
+            background: var(--danger);
+            color: white;
+        }
+
+        .not-marked {
+            background: #e0e0e0;
+            color: var(--text-light);
+        }
+
+        .class-selector {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        .actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .date-picker {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        .stats {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            flex: 1;
+        }
+
+        .stat-title {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .stat-trend {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .trend-up {
+            color: var(--success);
+        }
+
+        .trend-down {
+            color: var(--danger);
+        }
+    </style>
+
+    <div class="class-info">
+        <div class="class-details">
+            <select class="class-selector">
+                <option>Class {{ session.get('active_class', '') }}</option>
+            </select>
+        </div>
+        <div class="actions">
+            <input type="date" class="date-picker" value="{{ today }}">
+            <button class="btn btn-primary">Save Attendance</button>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-title">Present Today</div>
+            <div class="stat-value">85%</div>
+            <div class="stat-trend trend-up">
+                <i class="fas fa-arrow-up"></i>
+                <span>2% vs last week</span>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-title">Average Attendance</div>
+            <div class="stat-value">92%</div>
+            <div class="stat-trend trend-up">
+                <i class="fas fa-arrow-up"></i>
+                <span>5% vs last month</span>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-title">Students Present</div>
+            <div class="stat-value">28/30</div>
+            <div class="stat-trend">
+                <span>Total Class Strength</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="attendance-grid">
+        <div class="grid-header">
+            <div>No.</div>
+            <div>Student Name</div>
+            {% for date in dates %}
+            <div>{{ date }}</div>
+            {% endfor %}
+        </div>
+        {% for student in students %}
+        <div class="grid-row">
+            <div>{{ loop.index }}</div>
+            <div>{{ student.name }}</div>
+            {% for date in dates %}
+            <div class="attendance-status {% if student.attendance.get(date) == 'present' %}present{% elif student.attendance.get(date) == 'absent' %}absent{% else %}not-marked{% endif %}">
+                <i class="fas {% if student.attendance.get(date) == 'present' %}fa-check{% elif student.attendance.get(date) == 'absent' %}fa-times{% else %}fa-minus{% endif %}"></i>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const attendanceStatus = document.querySelectorAll('.attendance-status');
+    attendanceStatus.forEach(status => {
+        status.addEventListener('click', function() {
+            if (this.classList.contains('present')) {
+                this.classList.remove('present');
+                this.classList.add('absent');
+                this.innerHTML = '<i class="fas fa-times"></i>';
+            } else if (this.classList.contains('absent')) {
+                this.classList.remove('absent');
+                this.classList.add('not-marked');
+                this.innerHTML = '<i class="fas fa-minus"></i>';
+            } else {
+                this.classList.remove('not-marked');
+                this.classList.add('present');
+                this.innerHTML = '<i class="fas fa-check"></i>';
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

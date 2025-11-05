@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Class Info: {{ class_name }}</h2>
+<form method="post">
+  <label>Representative:</label>
+  <input type="text" name="representative" value="{{ info.get('representative', '') }}">
+
+  {% if role == 'teacher' %}
+  <h3 style="margin-top:12px">Students</h3>
+  <div class="table-responsive">
+  <table style="width:100%;border-collapse:collapse">
+    <thead style="text-align:left;color:var(--muted);font-size:13px">
+      <tr><th style="padding:6px">Roll No</th><th style="padding:6px">Name (username)</th><th style="padding:6px">Password (new)</th><th style="padding:6px">Phone</th></tr>
+    </thead>
+    <tbody>
+      {% for s in info.get('students', []) %}
+      <tr>
+        <td data-label="Roll No" style="padding:8px;border-top:1px solid #f1f1f1"><input type="text" name="rolls[{{ s }}]" value="{{ users.get(s, {}).get('rollno','') }}" style="width:90px"></td>
+        <td data-label="Name (username)" style="padding:8px;border-top:1px solid #f1f1f1">
+          <input type="hidden" name="students_existing" value="{{ s }}">
+          {{ s }}</td>
+        <td data-label="Password (new)" style="padding:8px;border-top:1px solid #f1f1f1"><input type="password" name="passwords[{{ s }}]" placeholder="leave blank"></td>
+        <td data-label="Phone" style="padding:8px;border-top:1px solid #f1f1f1"><input type="text" name="phones[{{ s }}]" value="{{ users.get(s, {}).get('phone','') }}"></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+
+  <div style="margin-top:10px">
+    <label>Add new students (comma separated):</label>
+    <input type="text" name="new_students">
+    <label>Default password for new students:</label>
+    <input type="password" name="new_student_pw">
+  </div>
+
+  <div class="spaced">
+    <button class="btn">Save Changes</button>
+  </div>
+  {% else %}
+  <!-- student view shows only basic info -->
+  <label>Students (read-only)</label>
+  <div>{{ info.get('students', [])|join(', ') }}</div>
+  {% endif %}
+
+</form>
+{% endblock %}
+<style>
+form{display:flex;flex-direction:column;max-width:400px;}
+label{margin-top:10px;margin-bottom:5px;}
+.btn{margin-top:15px;}
+</style>

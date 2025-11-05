@@ -1,0 +1,274 @@
+{% extends "base.html" %}
+{% block title %}Students{% endblock %}
+
+{% block content %}
+<div class="students-page">
+    <div class="header-actions">
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search students by name or roll no" onkeyup="filterStudents()">
+        </div>
+        {% if role == "teacher" %}
+        <button class="btn btn-primary" onclick="openAddStudentModal()">Add New Student</button>
+        {% endif %}
+    </div>
+
+    <div class="students-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>Roll No</th>
+                    <th>Name</th>
+                    {% if role == "teacher" %}
+                    <th>Phone</th>
+                    <th>Password</th>
+                    <th>Actions</th>
+                    {% endif %}
+                </tr>
+            </thead>
+            <tbody id="studentsTableBody">
+                {% for student in students %}
+                <tr data-student='{{ student|tojson }}'>
+                    <td>{{ student.roll_no or 'N/A' }}</td>
+                    <td>{{ student.username }}</td>
+                    {% if role == "teacher" %}
+                    <td>{{ student.phone or 'N/A' }}</td>
+                    <td>•••••••••</td>
+                    <td>
+                        <button class="btn btn-sm btn-edit" onclick="editStudent(this.closest('tr'))">Edit</button>
+                    </td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Add/Edit Student Modal -->
+<div class="modal" id="studentModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2 id="modalTitle">Add New Student</h2>
+        <form id="studentForm" method="post" action="{{ url_for('add_student') }}">
+            <input type="hidden" name="action" id="formAction" value="add">
+            <input type="hidden" name="student_id" id="studentId">
+            
+            <div class="form-group">
+                <label for="rollNo">Roll No</label>
+                <input type="text" id="rollNo" name="roll_no" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="username" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="class">Class</label>
+                <input type="text" id="class" name="class" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password">
+                <small class="help-text">Leave empty to keep existing password when editing</small>
+            </div>
+            
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+.students-page {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.header-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.search-bar {
+    flex: 1;
+    margin-right: 20px;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.students-table {
+    overflow-x: auto;
+}
+
+.students-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.students-table th {
+    background: #f8f9fa;
+    padding: 12px;
+    text-align: left;
+    font-weight: 500;
+}
+
+.students-table td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.btn-edit {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-edit:hover {
+    background-color: #5a6268;
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: white;
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.help-text {
+    color: #666;
+    font-size: 12px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: #0d6efd;
+    color: white;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+</style>
+
+<script>
+function filterStudents() {
+    const input = document.getElementById('searchInput');
+    const filter = input.value.toLowerCase();
+    const tbody = document.getElementById('studentsTableBody');
+    const rows = tbody.getElementsByTagName('tr');
+
+    for (let row of rows) {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(filter) ? '' : 'none';
+    }
+}
+
+function openAddStudentModal() {
+    document.getElementById('modalTitle').textContent = 'Add New Student';
+    document.getElementById('studentForm').reset();
+    document.getElementById('formAction').value = 'add';
+    document.getElementById('studentModal').style.display = 'block';
+    document.getElementById('password').required = true;
+}
+
+function editStudent(row) {
+    const student = JSON.parse(row.dataset.student);
+    document.getElementById('modalTitle').textContent = 'Edit Student';
+    document.getElementById('formAction').value = 'edit';
+    document.getElementById('studentId').value = student.username;
+    document.getElementById('rollNo').value = student.roll_no;
+    document.getElementById('name').value = student.username;
+    document.getElementById('class').value = student.class;
+    document.getElementById('phone').value = student.phone;
+    document.getElementById('password').required = false;
+    document.getElementById('studentModal').style.display = 'block';
+}
+
+function closeModal() {
+    document.getElementById('studentModal').style.display = 'none';
+}
+
+// Close modal when clicking outside
+window.onclick = function(event) {
+    const modal = document.getElementById('studentModal');
+    if (event.target == modal) {
+        closeModal();
+    }
+}
+</script>
+{% endblock %}

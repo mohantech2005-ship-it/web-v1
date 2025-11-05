@@ -1,0 +1,23 @@
+{% extends "base_login.html" %}
+{% block title %}Teacher Authorization{% endblock %}
+
+{% block content %}
+<h2 style="margin-bottom:15px">Teacher Authorization Required</h2>
+<p style="color:#666;margin-bottom:30px">Please login with your teacher account to register a new class</p>
+
+<form method="post" action="{{ url_for('register_auth') }}">
+  <div class="input-group">
+    <label>Username</label>
+    <input type="text" name="username" placeholder="Enter your username" required>
+  </div>
+  
+  <div class="input-group">
+    <label>Password</label>
+    <input type="password" name="password" placeholder="Enter your password" required>
+  </div>
+  
+  <button type="submit" class="btn">Login to Continue</button>
+</form>
+
+<p class="help-text">Only teachers can register new classes.</p>
+{% endblock %}

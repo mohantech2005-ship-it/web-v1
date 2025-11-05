@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/attendance.css') }}">
+{% endblock %}
+{% block content %}
+<div class="attendance-container">
+    <div class="stats-header">
+        <h2>TSR Attendance</h2>
+        <div class="header-stats">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-info">
+                    <div class="stat-label">Total Students</div>
+                    <div class="stat-value">{{ info.get('students', [])|length }} Students</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-info">
+                    <div class="stat-label">Today's Attendance</div>
+                    <div class="stat-value">{{ info.get('today_attendance', 0) }}% Present</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-info">
+                    <div class="stat-label">Weekly Avg</div>
+                    <div class="stat-value">{{ info.get('weekly_attendance', 0) }}% Avg Attendance</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="attendance-section">
+        <div class="section-header">
+            <h3>Mark Attendance - {{ class_name }}</h3>
+            <div class="date-display">{{ today_date }}</div>
+        </div>
+
+        <div class="students-list">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search by name or roll no" oninput="filterStudents()">
+            </div>
+
+            {% if role == "teacher" %}
+            <form method="post" id="attendance-form">
+                <div class="actions">
+                    <button type="button" class="btn secondary" onclick="checkAll(true)">Mark All Present</button>
+                    <button type="button" class="btn secondary" onclick="checkAll(false)">Mark All Absent</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Roll No</th>
+                            <th>Name</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for s in info.get('students', []) %}
+                        <tr class="student-row">
+                            <td>{{ users.get(s, {}).get('rollno', 'N/A') }}</td>
+                            <td>{{ s }}</td>
+                            <td>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" name="present" value="{{ s }}">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <div class="form-actions">
+                    <button type="submit" class="btn primary">Save Attendance</button>
+                </div>
+            </form>
+            {% else %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Roll No</th>
+                        <th>Name</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in info.get('students', []) %}
+                    <tr class="student-row">
+                        <td>{{ users.get(s, {}).get('rollno', 'N/A') }}</td>
+                        <td>{{ s }}</td>
+                        <td>
+                            <span class="attendance-status {% if s in today_attendance %}present{% else %}absent{% endif %}">
+                                {% if s in today_attendance %}Present{% else %}Absent{% endif %}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="previous-records" style="margin-top:30px">
+        <h3>Previous Records</h3>
+        {% if records %}
+        <div class="table-responsive">
+            <table style="width:100%;border-collapse:collapse">
+                <thead style="text-align:left;color:var(--muted);font-size:13px">
+                    <tr>
+                        <th style="padding:12px">Date</th>
+                        <th style="padding:12px">Present</th>
+                        <th style="padding:12px">Absent</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in records %}
+                    <tr>
+                        <td data-label="Date" style="padding:12px;border-top:1px solid #f1f1f1">{{ r.get('date','') }}</td>
+                        <td data-label="Present" style="padding:12px;border-top:1px solid #f1f1f1">{{ (r.get('present') or []) | join(', ') }}</td>
+                        <td data-label="Absent" style="padding:12px;border-top:1px solid #f1f1f1">{{ (r.get('absent') or []) | join(', ') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="muted">No attendance records yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/attendance.js') }}"></script>
+{% endblock %}

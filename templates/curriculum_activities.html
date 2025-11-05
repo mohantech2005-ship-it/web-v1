@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-header">
+    <h2>Activities — {{ class_name }}</h2>
+    <div class="stats-header">
+      <div class="stat-cards">
+        <div class="stat-card">
+          <div class="stat-icon">📚</div>
+          <div class="stat-info">
+            <div class="stat-label">Total Activities</div>
+            <div class="stat-value">{{ stats.total }}</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📅</div>
+          <div class="stat-info">
+            <div class="stat-label">This Week</div>
+            <div class="stat-value">{{ stats.this_week }}</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">✅</div>
+          <div class="stat-info">
+            <div class="stat-label">Completed</div>
+            <div class="stat-value">{{ stats.completed }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% if role == 'teacher' %}
+    <form method="post" style="max-width:700px">
+      <label>Date: <input type="date" name="date" required></label>
+      <label>Note<br><textarea name="note" rows="4" style="width:100%;"></textarea></label>
+      <div style="display:flex;gap:8px;align-items:center">
+        <select name="item_type">
+          <option value="activity">Activity</option>
+          <option value="assignment">Assignment</option>
+          <option value="project">Project</option>
+          <option value="report">Report</option>
+        </select>
+        <input type="text" name="title" placeholder="Title (optional)" style="flex:1">
+        <button class="btn" type="submit">Save</button>
+      </div>
+    </form>
+  {% else %}
+    <p>Activities for {{ class_name }}</p>
+  {% endif %}
+
+  <h3>Saved Activities</h3>
+  {% if activities and activities.get('activities') %}
+    <ul>
+      {% for d, note in activities.get('activities', {}).items() %}
+        <li><strong>{{ d }}:</strong> {{ note }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">No activities recorded.</p>
+  {% endif %}
+
+  <h3 style="margin-top:18px">Assignments</h3>
+  {% if activities and activities.get('assignments') %}
+  <div class="table-responsive">
+  <table style="width:100%;border-collapse:collapse">
+      <thead style="text-align:left;color:var(--muted);font-size:13px"><tr><th style="padding:6px">Title</th><th style="padding:6px">Due</th><th style="padding:6px">Notes</th></tr></thead>
+      <tbody>
+  {% for it in activities.get('assignments', []) %}
+  <tr><td data-label="Title" style="padding:8px;border-top:1px solid #f1f1f1">{{ it.get('title','') }}</td><td data-label="Due" style="padding:8px;border-top:1px solid #f1f1f1">{{ it.get('due','') }}</td><td data-label="Notes" style="padding:8px;border-top:1px solid #f1f1f1">{{ it.get('note','') }}</td></tr>
+  {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">No assignments yet.</p>
+  {% endif %}
+
+  <h3 style="margin-top:18px">Projects</h3>
+  {% if activities and activities.get('projects') %}
+  <div class="table-responsive">
+  <table style="width:100%;border-collapse:collapse">
+      <thead style="text-align:left;color:var(--muted);font-size:13px"><tr><th style="padding:6px">Title</th><th style="padding:6px">Due</th><th style="padding:6px">Notes</th></tr></thead>
+      <tbody>
+  {% for it in activities.get('projects', []) %}
+  <tr><td data-label="Title" style="padding:8px;border-top:1px solid #f1f1f1">{{ it.get('title','') }}</td><td data-label="Due" style="padding:8px;border-top:1px solid #f1f1f1">{{ it.get('due','') }}</td><td data-label="Notes" style="padding:8px;border-top:1px solid #f1f1f1">{{ it.get('note','') }}</td></tr>
+  {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">No projects yet.</p>
+  {% endif %}
+
+  <h3 style="margin-top:18px">Reports</h3>
+  {% if activities and activities.get('reports') %}
+  <div class="table-responsive">
+  <table style="width:100%;border-collapse:collapse">
+      <thead style="text-align:left;color:var(--muted);font-size:13px"><tr><th style="padding:6px">Title</th><th style="padding:6px">Date</th><th style="padding:6px">Notes</th></tr></thead>
+      <tbody>
+  {% for it in activities.get('reports', []) %}
+  <tr><td data-label="Title" style="padding:8px;border-top:1px solid #f1f1f1">{{ it.get('title','') }}</td><td data-label="Date" style="padding:8px;border-top:1px solid #f1f1f1">{{ it.get('date','') }}</td><td data-label="Notes" style="padding:8px;border-top:1px solid #f1f1f1">{{ it.get('note','') }}</td></tr>
+  {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">No reports yet.</p>
+  {% endif %}
+
+  <p><a href="{{ url_for('dashboard') }}">Back</a></p>
+{% endblock %}
+<style>
+  form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 600px;
+      margin: auto;
+  }
+  label {
+      font-size: 16px;
+  }
+  input[type="date"], textarea {
+      padding: 8px;
+      font-size: 14px;
+      margin-top: 5px;
+  }
+  .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 20px;
+      font-size: 16px;
+      text-decoration: none;
+      color: white;
+      background-color: #007bff;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+  }
+  .btn:hover {
+      background-color: #0056b3;
+  }
+</style>

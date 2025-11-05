@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Attendance Dashboard</title>
+<style>
+  :root{
+    --blue:#2f80ed;
+    --muted:#f4f6f8;
+    --card:#ffffff;
+    --text:#0f1724;
+    --soft:#eef3fb;
+    --success:#20c997;
+    --danger:#f04449;
+    --glass-shadow: 0 6px 18px rgba(18,38,63,0.06);
+    --rounded: 12px;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background:var(--muted);color:var(--text);-webkit-font-smoothing:antialiased}
+  .app{
+    max-width:1200px;
+    margin:28px auto;
+    background:var(--card);
+    border-radius:16px;
+    display:flex;
+    min-height:620px;
+    overflow:hidden;
+    box-shadow: var(--glass-shadow);
+  }
+
+  /* Sidebar */
+  .sidebar{
+    width:240px;
+    background:linear-gradient(180deg,var(--blue),#2b6fd6);
+    color:#fff;
+    padding:28px 20px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+  .brand{
+    font-weight:700;
+    font-size:22px;
+    margin-bottom:8px;
+  }
+  .nav{
+    margin-top:8px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .nav a{
+    text-decoration:none;color:#ffffffaa;
+    display:flex;align-items:center;gap:12px;padding:8px;border-radius:10px;
+    font-weight:600;
+  }
+  .nav a.active, .nav a:hover{background:rgba(255,255,255,0.08); color:#fff}
+  .nav svg{width:20px;height:20px;opacity:0.95}
+
+  /* Main content */
+  .main{
+    flex:1;
+    padding:28px;
+  }
+  .top-row{
+    display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;
+  }
+  h1{font-size:28px;margin:0;font-weight:700}
+  .avatar{
+    width:44px;height:44px;border-radius:50%;background:linear-gradient(180deg,#e6eefc,#d7e8ff);
+    display:flex;align-items:center;justify-content:center;box-shadow:0 1px 0 rgba(255,255,255,0.4) inset;
+  }
+
+  /* Cards grid */
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:16px;
+    margin-bottom:22px;
+  }
+  .card{
+    background:var(--card);
+    padding:18px;
+    border-radius:12px;
+    box-shadow: var(--glass-shadow);
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+  .card .icon{
+    width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    background:var(--soft);
+  }
+  .card strong{display:block;font-size:18px;margin-top:6px}
+
+  /* Mark attendance card */
+  .attendance-card{
+    margin-top:8px;
+    background:var(--card);
+    padding:22px;
+    border-radius:12px;
+    box-shadow: var(--glass-shadow);
+  }
+  .attendance-heading{
+    display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;
+  }
+  .attendance-heading h2{margin:0;font-size:28px}
+  .date{text-align:right;color:#64748b;font-weight:600}
+  .controls{display:flex;gap:12px;align-items:center;margin:14px 0}
+  .search{
+    flex:1;
+    background:#f7f9fb;border:1px solid #edf2f7;padding:12px;border-radius:10px;font-size:15px;
+    display:flex;gap:10px;align-items:center;
+  }
+  .btn{
+    background:var(--blue);color:#fff;padding:10px 14px;border-radius:8px;font-weight:700;border:none;cursor:pointer;
+  }
+  .table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:12px;
+  }
+  .table thead th{
+    text-align:left;padding:12px 10px;color:#64748b;font-weight:700;font-size:14px;border-bottom:1px solid #eef2f6;
+  }
+  .table tbody tr{border-bottom:1px solid #f2f5f8}
+  .table td{padding:16px 10px;vertical-align:middle;font-size:15px}
+  .roll{width:90px;font-weight:700;color:#0b1724}
+  .name{font-weight:600}
+  /* toggle */
+  .toggle{
+    width:56px;height:30px;border-radius:30px;background:#f3f4f6;position:relative;display:inline-block;
+    border:1px solid #edf1f6;cursor:pointer;
+  }
+  .toggle .knob{
+    position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;
+    background:#fff;box-shadow:0 2px 6px rgba(10,10,10,0.08);
+    transition:transform .18s ease,left .18s ease,background .18s ease;
+  }
+  .toggle.on{background:linear-gradient(90deg,var(--success),#1da77e);border-color:rgba(0,0,0,0.05)}
+  .toggle.on .knob{left:29px}
+  .status-text{display:inline-block;margin-left:10px;font-weight:700;vertical-align:middle}
+  .status-text.present{color:var(--success)}
+  .status-text.absent{color:var(--danger)}
+
+  /* small */
+  @media (max-width:900px){
+    .app{margin:12px;border-radius:8px}
+    .sidebar{display:none}
+    .cards{grid-template-columns:repeat(1,1fr)}
+  }
+</style>
+</head>
+<body>
+  <div class="app" role="application" aria-label="Attendance dashboard">
+    <aside class="sidebar" aria-hidden="false">
+      <div class="brand">Attendance</div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#" class="active">
+          <!-- home icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 11.5L12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V11.5z" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Dashboard
+        </a>
+        <a href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          Attendance
+        </a>
+        <a href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+          Students
+        </a>
+        <a href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 3v18h18" /><path d="M7 8h10M7 12h7M7 16h4" /></svg>
+          Reports
+        </a>
+        <a href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .06-.37 1.7 1.7 0 0 0-.06-.37l2-1.5-2-3.46-2.4.96a7 7 0 0 0-1.6-.94l-.36-2.56H9.96L9.6 7.22a7 7 0 0 0-1.6.94L5.6 6.2 3.6 9.66l2 1.5a1.7 1.7 0 0 0-.06.37 1.7 1.7 0 0 0 .06.37l-2 1.5 2 3.46 2.4-.96a7 7 0 0 0 1.6.94l.36 2.56h4.08l.36-2.56a7 7 0 0 0 1.6-.94l2.4.96 2-3.46-2-1.5z"/></svg>
+          Settings
+        </a>
+      </nav>
+    </aside>
+
+    <main class="main" role="main">
+      <div class="top-row">
+        <h1>Dashboard</h1>
+        <div class="avatar" title="User">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.2" fill="#98bdfc"/><path d="M4 20a8 8 0 0 1 16 0" fill="#d7e8ff"/></svg>
+        </div>
+      </div>
+
+      <section class="cards" aria-label="Summary cards">
+        <div class="card" title="Total Students">
+          <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" stroke="#4b7bd3" stroke-width="1.2"/></svg>
+          </div>
+          <div>
+            <div style="color:#64748b;font-weight:700">Total Students</div>
+            <strong>120 Students</strong>
+          </div>
+        </div>
+
+        <div class="card" title="Today's Attendance">
+          <div class="icon" style="background:linear-gradient(180deg,#e9f9f4,#e6fbf6)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#119a68" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div style="color:#64748b;font-weight:700">Today's Attendance</div>
+            <strong>92% Present</strong>
+          </div>
+        </div>
+
+        <div class="card" title="Next Class">
+          <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M16 2v4M8 2v4" /></svg>
+          </div>
+          <div>
+            <div style="color:#64748b;font-weight:700">Next Class</div>
+            <strong>Maths - 10:30 AM</strong>
+          </div>
+        </div>
+
+        <div class="card" title="Weekly Average">
+          <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 3v18h18" /><path d="M8 13v6M12 9v10M16 5v14" stroke="#6b8bf2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div style="color:#64748b;font-weight:700">Weekly Avg</div>
+            <strong>88% Avg Attendance</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="attendance-card" aria-label="Mark Attendance">
+        <div class="attendance-heading">
+          <h2>Mark Attendance</h2>
+          <div class="date" id="todayDate">--/--/----</div>
+        </div>
+
+        <div class="controls">
+          <div class="search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input id="searchInput" type="search" placeholder="Search by name or roll no" style="border:0;background:transparent;outline:0;font-size:15px;flex:1" aria-label="Search students">
+          </div>
+          <button class="btn" id="markAllBtn">Mark All Present</button>
+        </div>
+
+        <table class="table" aria-label="Students table">
+          <thead>
+            <tr>
+              <th class="roll">Roll No</th>
+              <th>Name</th>
+              <th style="text-align:right;padding-right:20px">Status</th>
+            </tr>
+          </thead>
+          <tbody id="studentsTbody">
+            <!-- rows added by JS -->
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+<script>
+  // Sample students dataset
+  const students = [
+    {roll:101, name:'Priya Sharma', present:true},
+    {roll:102, name:'Rohan Singh', present:false},
+    {roll:103, name:'Anjali Verma', present:true},
+    {roll:104, name:'Vikas Patel', present:true},
+    {roll:105, name:'Meena Rao', present:false},
+    {roll:106, name:'Arjun Kumar', present:true},
+    {roll:107, name:'Sana Khan', present:false},
+    {roll:108, name:'Karan Mehta', present:true}
+  ];
+
+  const tbody = document.getElementById('studentsTbody');
+
+  function renderRows(list){
+    tbody.innerHTML = '';
+    if(list.length === 0){
+      tbody.innerHTML = '<tr><td colspan="3" style="padding:18px;color:#94a3b8">No students found.</td></tr>';
+      return;
+    }
+    list.forEach((s, idx)=>{
+      const tr = document.createElement('tr');
+
+      const tdRoll = document.createElement('td');
+      tdRoll.className = 'roll';
+      tdRoll.textContent = s.roll;
+
+      const tdName = document.createElement('td');
+      tdName.className = 'name';
+      tdName.textContent = s.name;
+
+      const tdStatus = document.createElement('td');
+      tdStatus.style.textAlign = 'right';
+      tdStatus.style.paddingRight = '20px';
+
+      // toggle element
+      const toggle = document.createElement('button');
+      toggle.className = 'toggle' + (s.present ? ' on' : '');
+      toggle.setAttribute('aria-pressed', s.present ? 'true' : 'false');
+      toggle.setAttribute('data-index', idx);
+      toggle.innerHTML = '<span class="knob"></span>';
+
+      const statusText = document.createElement('span');
+      statusText.className = 'status-text ' + (s.present ? 'present' : 'absent');
+      statusText.textContent = s.present ? 'Present' : 'Absent';
+
+      // click handler
+      toggle.addEventListener('click', ()=>{
+        s.present = !s.present;
+        toggle.classList.toggle('on', s.present);
+        toggle.setAttribute('aria-pressed', s.present ? 'true' : 'false');
+        statusText.textContent = s.present ? 'Present' : 'Absent';
+        statusText.className = 'status-text ' + (s.present ? 'present' : 'absent');
+      });
+
+      tdStatus.appendChild(toggle);
+      tdStatus.appendChild(statusText);
+
+      tr.appendChild(tdRoll);
+      tr.appendChild(tdName);
+      tr.appendChild(tdStatus);
+
+      tbody.appendChild(tr);
+    });
+  }
+
+  // initialize
+  renderRows(students);
+
+  // date
+  const dateEl = document.getElementById('todayDate');
+  const d = new Date();
+  const dd = String(d.getDate()).padStart(2,'0');
+  const mm = String(d.getMonth()+1).padStart(2,'0');
+  const yyyy = d.getFullYear();
+  dateEl.textContent = dd + '/' + mm + '/' + yyyy;
+
+  // search
+  const input = document.getElementById('searchInput');
+  input.addEventListener('input', (e)=>{
+    const q = e.target.value.trim().toLowerCase();
+    if(!q) {
+      renderRows(students);
+      return;
+    }
+    const filtered = students.filter(s =>
+      String(s.roll).includes(q) || s.name.toLowerCase().includes(q)
+    );
+    renderRows(filtered);
+  });
+
+  // mark all present
+  document.getElementById('markAllBtn').addEventListener('click', ()=>{
+    students.forEach(s => s.present = true);
+    renderRows(students);
+  });
+
+  // accessibility: allow keyboard toggles - delegate via event
+  tbody.addEventListener('keydown', (ev)=>{
+    if(ev.target.closest('.toggle') && (ev.key === 'Enter' || ev.key === ' ')){
+      ev.preventDefault();
+      ev.target.click();
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class Info</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --bg-gradient: linear-gradient(135deg, #dbeafe, #eff6ff);
+    --card-bg: #fff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    --radius: 12px;
+    --font: "Inter", system-ui, sans-serif;
+  }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg-gradient);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    min-height: 100vh;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .container {
+    background: var(--card-bg);
+    width: 90%;
+    max-width: 850px;
+    padding: 32px 40px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 30px;
+  }
+
+  label {
+    font-weight: 600;
+    font-size: 14px;
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #f8fafc;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: #fff;
+  }
+
+  .section-title {
+    margin-top: 24px;
+    margin-bottom: 14px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 12px;
+  }
+
+  th {
+    background: #f1f5f9;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  tr:nth-child(even) {
+    background: #f9fafb;
+  }
+
+  .add-students {
+    margin-top: 16px;
+  }
+
+  .actions {
+    margin-top: 26px;
+    text-align: right;
+  }
+
+  button {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.1s;
+  }
+
+  button:hover {
+    background: #1e40af;
+    transform: scale(1.03);
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  @media (max-width: 700px) {
+    .two-col {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Class Info: IT</h1>
+  <div class="subtitle">Manage your students and class representative information</div>
+
+  <div class="two-col">
+    <div>
+      <label>Representative:</label>
+      <input type="text" placeholder="Enter representative name">
+    </div>
+    <div>
+      <label>Semester:</label>
+      <input type="text" placeholder="e.g., 5th Semester">
+    </div>
+  </div>
+
+  <div class="section-title">Students</div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Roll No</th>
+        <th>Name (username)</th>
+        <th>Password (new)</th>
+        <th>Phone</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>27</td>
+        <td><input type="text" value="Surya"></td>
+        <td><input type="text" placeholder="leave blank"></td>
+        <td><input type="text" placeholder="Phone"></td>
+      </tr>
+      <tr>
+        <td>28</td>
+        <td><input type="text" value="Mega"></td>
+        <td><input type="text" placeholder="leave blank"></td>
+        <td><input type="text" placeholder="Phone"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="add-students">
+    <label>Add new students (comma separated):</label>
+    <input type="text" placeholder="e.g., John, Kavya, Arjun">
+  </div>
+
+  <div class="add-students">
+    <label>Default password for new students:</label>
+    <input type="password" placeholder="Enter default password">
+  </div>
+
+  <div class="actions">
+    <button>💾 Save Changes</button>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "Class 1": {
+    "teacher": "jeeva",
+    "representative": "syed",
+    "students": [
+      "alice",
+      "alagar",
+      "tharun",
+      "syed",
+      "sampath",
+      "siva",
+      "mm",
+      "riyaz",
+      "karthi"
+    ]
+  },
+  "Class 2": {
+    "teacher": "john",
+    "representative": "doe",
+    "students": [
+      "bob",
+      "charlie",
+      "dave",
+      "eve",
+      "frank",
+      "hi"
+    ]
+  },
+  "B.TECH IT/2ND YEAR": {
+    "teacher": "Karthigai",
+    "authorized_by": "jeeva",
+    "representative": "tharun",
+    "students": [
+      "Abishek",
+      "Tharun Raj"
+    ]
+  },
+  "it": {
+    "teacher": "Mohan",
+    "authorized_by": "Karthigai",
+    "representative": "",
+    "students": [
+      "surya",
+      "Mega"
+    ]
+  }
+}

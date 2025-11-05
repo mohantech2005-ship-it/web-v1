@@ -1,0 +1,494 @@
+{% extends "base_login.html" %}
+{% block title %}Register New Class{% endblock %}
+
+{% block extra_css %}
+<style>
+.content-box {
+  width: 100%;
+  padding: 0;
+}
+
+.page-header {
+  margin-bottom: 50px;
+  max-width: 100%;
+  padding-right: 40px;
+}
+
+.page-header h2 {
+  font-size: 32px;
+  color: #1e73f0;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  width: 100%;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #444;
+  font-size: 13px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+
+.welcome-text {
+  color: #666;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.auth-info {
+  display: inline-flex;
+  align-items: center;
+  background: #e8f0fe;
+  color: #1e73f0;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  margin-bottom: 40px;
+}
+
+.section-wrapper {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  padding: 25px;
+  margin-bottom: 30px;
+}
+
+.auth-info i {
+  margin-right: 8px;
+}
+
+.student-table {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 25px;
+  margin: 30px 0;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.section-wrapper {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  padding: 25px;
+  margin-bottom: 25px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.section-title i {
+  font-size: 20px;
+  color: #1e73f0;
+  margin-right: 12px;
+}
+
+.section-title span {
+  font-size: 20px;
+  color: #333;
+  font-weight: 600;
+}
+
+.help-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #666;
+  font-size: 14px;
+  margin-top: 15px;
+}
+
+.help-text i {
+  color: #1e73f0;
+}
+
+th, td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  vertical-align: middle;
+}
+
+th {
+  background: #f8f9fa;
+  font-weight: 600;
+  color: #444;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+th:first-child {
+  border-top-left-radius: 12px;
+}
+
+th:last-child {
+  border-top-right-radius: 12px;
+}
+
+td input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+td input:focus {
+  border-color: #1e73f0;
+  box-shadow: 0 0 0 3px rgba(30,115,240,0.1);
+  outline: none;
+}
+
+td input::placeholder {
+  color: #aaa;
+}
+
+tbody tr:hover {
+  background: #f8f9fa;
+}
+
+.helper-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #666;
+}
+
+.helper-text i {
+  color: #1e73f0;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-bottom: 25px;
+}
+
+.form-row .input-group {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 500;
+  color: #555;
+  font-size: 14px;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: all 0.2s;
+  background: #fff;
+  color: #333;
+}
+
+.input-group input::placeholder {
+  color: #aaa;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  border-color: #1e73f0;
+  box-shadow: 0 0 0 3px rgba(30,115,240,0.1);
+  outline: none;
+}
+
+.section-title {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.section-title i {
+  color: #1e73f0;
+  font-size: 18px;
+}
+
+.student-table {
+  margin-top: 10px;
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.student-table th {
+  color: #666;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  padding: 15px;
+}
+
+.student-table td {
+  padding: 10px 15px;
+}
+
+.add-student-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border: 1px solid #1e73f0;
+  color: #1e73f0;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.add-student-btn:hover {
+  background: #f0f7ff;
+}
+
+.helper-text {
+  color: #666;
+  font-size: 13px;
+  margin-left: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.new-teacher-fields {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  margin: 15px 0;
+}
+
+.help-text {
+  background: #fff3e0;
+  padding: 8px 12px;
+  border-radius: 4px;
+  margin: 10px 0;
+  font-size: 13px;
+  color: #ff9800;
+}
+
+.actions {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  transition: 0.3s;
+  font-size: 15px;
+}
+
+select:focus {
+  border-color: #1e73f0;
+  box-shadow: 0 0 5px rgba(30, 115, 240, 0.3);
+  outline: none;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="content-box">
+  <div class="page-header">
+    <h2>Register New Class</h2>
+    <div class="welcome-text">Welcome {{ authorizing_teacher }}! You can now register a class.</div>
+    <div class="auth-info">
+      <i class="fas fa-user-shield"></i>
+      Authorized by: <strong>{{ authorizing_teacher }}</strong>
+    </div>
+  </div>
+
+  <form method="post" id="register-form">
+    <div class="section-wrapper">
+      <div class="section-title" style="margin-bottom:35px">
+        <i class="fas fa-info-circle" style="color:#1e73f0;margin-right:12px;font-size:24px"></i>
+        <span style="font-size:24px;color:#333;font-weight:600">Basic Information</span>
+      </div>
+      
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Class Name</label>
+          <input type="text" name="class_name" placeholder="Enter class name" required>
+        </div>
+        
+        <div class="form-group">
+          <label>Assign Teacher</label>
+          <select name="teacher_name" id="teacher-select" required>
+            <option value="">Select Teacher</option>
+            {% for username, info in users.items() %}
+              {% if info.get('role') == 'teacher' %}
+                <option value="{{ username }}" {% if username == authorizing_teacher %}selected{% endif %}>{{ username }}</option>
+              {% endif %}
+            {% endfor %}
+            <option value="__new__">+ Add New Teacher</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label>Representative</label>
+          <input type="text" name="representative" placeholder="Class representative">
+        </div>
+      </div>
+    </div>
+
+      <div class="section-wrapper" style="display:none;margin-top:30px">
+      <div class="section-title" style="margin-bottom:25px">
+        <i class="fas fa-user-plus" style="color:#1e73f0;margin-right:12px;font-size:24px"></i>
+        <span style="font-size:24px;color:#333;font-weight:600">New Teacher Details</span>
+      </div>
+      
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" name="new_teacher_username" id="new_teacher_username" placeholder="Choose a username">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" name="new_teacher_password" placeholder="Set password">
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="text" name="new_teacher_phone" placeholder="Phone number">
+        </div>
+      </div>
+      <p class="help-text">
+        <i class="fas fa-info-circle"></i>
+        The new teacher account will be created and automatically assigned to this class
+      </p>
+    </div>
+
+    <div class="section-wrapper">
+      <div class="section-title">
+        <i class="fas fa-users"></i>
+        Student List
+      </div>
+    <div class="student-table">
+      <table id="students-table" style="width:100%">
+        <thead>
+          <tr>
+            <th style="width:120px">ROLL NO</th>
+            <th>USERNAME</th>
+            <th>PASSWORD</th>
+            <th>PHONE</th>
+            <th width="100"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="text" name="student_roll" style="width:100%" placeholder="Roll no"></td>
+            <td><input type="text" name="student_username" placeholder="Username"></td>
+            <td><input type="password" name="student_password" placeholder="Password"></td>
+            <td><input type="text" name="student_phone" placeholder="Phone number"></td>
+            <td>
+              <button type="button" class="btn secondary" onclick="removeRow(this)" style="padding:8px;font-size:13px">
+                Remove
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:25px">
+      <div style="display:flex;align-items:center;gap:15px">
+        <button type="button" class="btn primary" onclick="addRow()" style="padding:12px 30px">
+          <i class="fas fa-plus"></i> Add Student
+        </button>
+        <span class="helper-text" style="color:#666;font-size:14px">
+          <i class="fas fa-info-circle"></i>
+          Add as many students as needed for this class
+        </span>
+      </div>
+    </div>
+
+    <div class="actions" style="margin-top:40px;display:flex;gap:20px;align-items:center;justify-content:flex-end">
+      <a href="{{ url_for('dashboard') }}" class="btn secondary" style="padding:12px 30px;min-width:160px">
+        <i class="fas fa-arrow-left"></i>
+        Back to Dashboard
+      </a>
+      <button type="submit" class="btn primary" style="padding:12px 30px;min-width:160px">
+        <i class="fas fa-check"></i>
+        Save Class
+      </button>
+    </div>
+  </form>
+</div>
+
+<script>
+function addRow() {
+    const tbody = document.querySelector('#students-table tbody');
+    const newRow = tbody.insertRow();
+    newRow.innerHTML = tbody.rows[0].innerHTML;
+    newRow.querySelectorAll('input').forEach(input => input.value = '');
+}
+
+function removeRow(btn) {
+    if (document.querySelectorAll('#students-table tbody tr').length > 1) {
+        btn.closest('tr').remove();
+    }
+}
+
+document.getElementById('teacher-select').addEventListener('change', function() {
+    const newTeacherFields = document.getElementById('new-teacher-fields');
+    newTeacherFields.style.display = this.value === '__new__' ? 'block' : 'none';
+    
+    // Toggle required attributes on new teacher fields
+    const username = document.getElementById('new_teacher_username');
+    if (username) {
+        username.required = this.value === '__new__';
+    }
+});
+</script>
+{% endblock %}
